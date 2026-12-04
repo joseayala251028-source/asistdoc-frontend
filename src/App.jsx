@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import {
   Clock,
   Users,
@@ -90,7 +90,7 @@ export default function App() {
         const data = await res.json();
         setMarcajesHoy(data);
       }
-    } catch (e) {
+    } catch {
       console.error('Error al cargar asistencias de hoy');
     }
   };
@@ -111,7 +111,7 @@ export default function App() {
         const data = await res.json();
         setReporteAsistencias(data);
       }
-    } catch (e) {
+    } catch {
       console.error('Error al cargar el reporte por fechas');
     } finally {
       setCargandoReporte(false);
@@ -130,7 +130,7 @@ export default function App() {
         const data = await res.json();
         setDocentesLista(data);
       }
-    } catch (e) {
+    } catch {
       console.error('Error al cargar docentes');
     }
   };
@@ -147,7 +147,7 @@ export default function App() {
         const data = await res.json();
         setJustificacionesAdmin(data);
       }
-    } catch (e) {
+    } catch {
       console.error('Error al cargar justificaciones');
     }
   };
@@ -175,7 +175,7 @@ export default function App() {
       if (resJust.ok) {
         setMisJustificaciones(await resJust.json());
       }
-    } catch (e) {
+    } catch {
       console.error('Error al cargar datos del docente');
     }
   };
@@ -186,6 +186,7 @@ export default function App() {
     const token = localStorage.getItem('token');
 
     if (rolUsuario === 'Administrador') {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       cargarAsistenciasHoy();
       cargarDocentes(token);
       cargarJustificacionesAdmin(token);
@@ -193,6 +194,7 @@ export default function App() {
     } else if (rolUsuario === 'Docente') {
       cargarDatosDocente(token);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isAutenticado, rolUsuario]);
 
   // === 1. LOGIN ===
@@ -221,7 +223,7 @@ export default function App() {
       } else {
         setErrorLogin(true);
       }
-    } catch (error) {
+    } catch {
       setErrorLogin(true);
     }
   };
@@ -237,7 +239,7 @@ export default function App() {
           Accept: 'application/json'
         }
       });
-    } catch (e) {
+    } catch {
       // Continuar con limpieza local aunque falle la red
     }
 
@@ -287,7 +289,7 @@ export default function App() {
         setMensaje({ tipo: 'error', texto: data.mensaje || 'Error al registrar.' });
         setDni('');
       }
-    } catch (error) {
+    } catch {
       setMensaje({ tipo: 'error', texto: 'Error de conexión con el servidor Laravel.' });
     } finally {
       setCargando(false);
@@ -367,7 +369,7 @@ export default function App() {
       } else {
         setMensajeDocente({ tipo: 'error', texto: data.message || 'Error al guardar docente.' });
       }
-    } catch (error) {
+    } catch {
       setMensajeDocente({ tipo: 'error', texto: 'Error de conexión con Laravel.' });
     }
   };
@@ -412,7 +414,7 @@ export default function App() {
           texto: data.message || 'No se pudo enviar la justificación.'
         });
       }
-    } catch (error) {
+    } catch {
       setMensajeJustificacion({ tipo: 'error', texto: 'Error de conexión con el servidor.' });
     }
   };
@@ -435,7 +437,7 @@ export default function App() {
       if (response.ok) {
         await cargarJustificacionesAdmin(token);
       }
-    } catch (error) {
+    } catch {
       console.error('Error al actualizar estado de justificación');
     }
   };
